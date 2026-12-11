@@ -40,7 +40,7 @@ test('compact navigation, mobile layout and dark theme', async ({ page }) => {
  await page.setViewportSize({ width: 1280, height: 900 });
  await page.goto('/');
  await page.screenshot({ path: '/private/tmp/portfolio-home.png' });
- await expect(page.locator('main h1')).toHaveText('Luis Emilaino Garcia Sifuentes');
+ await expect(page.locator('main h1')).toHaveText('Luis Emiliano García Sifuentes');
  await expect(page.locator('main #stack')).toHaveCount(1);
  await page.getByRole('link', { name: 'Ver proyectos', exact: true }).click();
  await expect(page).toHaveURL(/\/proyectos\//);
@@ -317,10 +317,10 @@ test('home presents the name over wired intelligence on desktop, mobile and with
  for (const width of [1920, 1280, 390]) {
   await page.setViewportSize({ width, height: 900 });
   await page.goto('/');
-  const hero = page.getByRole('region', { name: 'Luis Emilaino Garcia Sifuentes', exact: true });
+  const hero = page.getByRole('region', { name: 'Luis Emiliano García Sifuentes', exact: true });
   await expect(hero.locator('[data-hero-ascii]')).toHaveAttribute('data-ready', 'true');
   await expect(hero.locator('canvas')).toBeVisible();
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Luis Emilaino Garcia Sifuentes');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Luis Emiliano García Sifuentes');
   await expect(hero.getByRole('link', { name: 'Ver proyectos', exact: true })).toBeVisible();
   const bounds = await hero.evaluate(element => {
    const section = element.getBoundingClientRect();
