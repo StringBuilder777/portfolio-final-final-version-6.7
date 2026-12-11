@@ -1,6 +1,6 @@
 # Estado y continuidad del portafolio
 
-Actualizado: 2026-11-02 (America/Monterrey).
+Actualizado: 2026-12-11 (America/Monterrey).
 
 ## Antes de la siguiente actualización
 
@@ -54,7 +54,8 @@ Leer este archivo, `AGENTS.md` y `docs/certificaciones-y-deploy.md`. Revisar `gi
 5. **Supabase real**: conectar proyecto Free, ejecutar migración, crear usuario admin, deshabilitar registro público y asignar membresía desde SQL Editor. Completar `.env` con URL y clave publishable; nunca service_role/secret en variables públicas.
 6. Validar permisos reales: visitantes y usuarios sin membresía no pueden escribir ni leer borradores o archivos privados; admin puede crear, editar, publicar y eliminar. Las pruebas actuales usan respuestas simuladas y no prueban RLS remoto.
 7. **Vercel real**: conectar cuenta y repositorio, configurar variables públicas para producción/preview, dominio y despliegue. No se han creado recursos remotos ni publicado el sitio en esta sesión.
-8. Cambiar `https://example.com` en `astro.config.ts` y `public/robots.txt` por el dominio real. Revisar contenido de ejemplo en `src/config/site.ts` (correo, proyectos y enlaces) con datos del usuario antes de publicar.
+8. Hecho (2026-12-11): dominio `https://stringbuilder.dev` en `astro.config.ts` y `public/robots.txt`; datos reales en `src/config/site.ts` (nombre, rol, correo, LinkedIn, proyectos, skills y certificaciones) y bio en `About.astro`.
+9. Certificaciones: `site.certifications` se renderiza como HTML estático en `/certificaciones/`. Si Supabase está configurado, el script retira la lista estática y carga la tabla `certifications`; al conectar Supabase hay que cargar ahí las mismas credenciales desde `/admin/`.
 
 ## Verificación y problemas que no deben reaparecer
 

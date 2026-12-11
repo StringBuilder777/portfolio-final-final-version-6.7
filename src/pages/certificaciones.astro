@@ -1,15 +1,26 @@
 ---
 import SectionLayout from '@/layouts/SectionLayout.astro';
 import '@/styles/certifications.css';
+import { site } from '@/config/site';
 ---
 <SectionLayout title="Certificaciones">
  <section class="container section certificates">
   <h1>Certificaciones</h1>
   <p class="intro">Formación y credenciales que acompañan mi trabajo.</p>
-  <p id="cert-status" role="status">Cargando certificaciones…</p>
+  <p id="cert-status" role="status"></p>
+  <div id="cert-static" class="cert-list">
+   {site.certifications.map((cert) => (
+    <article>
+     <h2>{cert.title}</h2>
+     <p>{[cert.issuer, `Expedición: ${cert.issued}`, cert.expires && `Vence: ${cert.expires}`].filter(Boolean).join(' · ')}</p>
+     <div class="cert-actions">
+      <a href={cert.url} target="_blank" rel="noopener noreferrer">Verificar credencial</a>
+     </div>
+    </article>
+   ))}
+  </div>
   <div id="cert-list" class="cert-list"></div>
   <button id="cert-more" hidden>Ver más</button>
-  <noscript>Activa JavaScript para consultar las certificaciones.</noscript>
  </section>
 </SectionLayout>
 <script>
@@ -17,8 +28,9 @@ import '@/styles/certifications.css';
  const status = document.querySelector<HTMLElement>('#cert-status')!;
  const list = document.querySelector<HTMLElement>('#cert-list')!;
  const more = document.querySelector<HTMLButtonElement>('#cert-more')!;
- if (!configured) status.textContent = 'Las certificaciones estarán disponibles próximamente.';
- else {
+ if (configured) {
+  document.querySelector('#cert-static')?.remove();
+  status.textContent = 'Cargando certificaciones…';
   const client = getClient();
   let offset = 0;
   async function load() {
